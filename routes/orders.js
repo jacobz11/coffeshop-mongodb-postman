@@ -8,11 +8,6 @@ const MenuItem = require("../models/menuItemMongo");
 router.get("/", async (req, res) => {
   try {
     const orders = await Order.find();
-    //     orders.forEach((order) => {
-    //         if (order.customerId === await Customer.findOne({ _id: req.body.customerId }) && order.itemId === await MenuItem.findOne({ _id: req.body.itemId })) {
-    //             res.status(400).json({ message: "Order already exists for this customer and menu item" });
-    //         }
-    //   });
     res.json(orders);
   } catch (error) {
     res.status(500).json({ message: "Internal server error" });
@@ -25,14 +20,6 @@ router.post("/", async (req, res) => {
     return res.status(400).json({ message: error.details[0].message });
   }
   try {
-    // const customerExists = await Customer.findOne({ _id: req.body.customerId });
-    // if (!customerExists) {
-    //   return res.status(400).json({ message: "Customer does not exist" });
-    // }
-    // const menuItemExists = await MenuItem.findOne({ _id: req.body.itemId });
-    // if (!menuItemExists) {
-    //   return res.status(400).json({ message: "Menu item does not exist" });
-    // }
     const newOrder = new Order(req.body);
     await newOrder.save();
     res.status(201).json(newOrder);
